@@ -9,6 +9,12 @@ services:
       - type: volume
         source: minecraft-fabric-server
         target: /var/lib/minecraft/
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 10
+        delay: 1s
+        window: 30s
 
     # to allow for using 'docker attach' for manual server commands
     tty: true
