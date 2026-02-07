@@ -15,6 +15,13 @@ services:
         max_attempts: 10
         delay: 1s
         window: 30s
+      # resources:
+      #   limits:
+      #     # memory does not have a reservation since it can't be throttled, and should not be over-provisioned
+      #     memory: 4GB
+      #   reservations:
+      #     # cpu isn't limited since it can be throttled
+      #     cpus: '1'
 
     # to allow for using 'docker attach' for manual server commands
     tty: true
