@@ -1,0 +1,17 @@
+services:
+  minecraft:
+    image: dynadude/minecraft-fabric-server:mc-1.21.11
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: true
+    volumes:
+      - type: volume
+        source: minecraft-fabric-server
+        target: /var/lib/minecraft/
+
+    # to allow for using 'docker attach' for manual server commands
+    tty: true
+    stdin_open: true
+volumes:
+  minecraft-fabric-server:
